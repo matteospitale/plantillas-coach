@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Plantillas de Cursos – Coach Estético</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach Estético">
+<meta name="theme-color" content="#6B1A2A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-startup-image" href="icon-512.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+  header { background: #6B1A2A; padding: 16px 20px; }
+  header h1 { font-size: 17px; font-weight: 600; color: #fff; line-height: 1.3; }
+  header p { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .body-wrap { padding: 16px; }
+  .search-bar { width: 100%; padding: 11px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; background: #fff; -webkit-appearance: none; margin-bottom: 14px; }
+  .search-bar:focus { outline: none; border-color: #6B1A2A; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { padding: 7px 15px; border-radius: 20px; border: 1px solid #ddd; font-size: 13px; cursor: pointer; background: #fff; color: #555; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .tab.active { background: #6B1A2A; color: #fff; border-color: #6B1A2A; }
+  .count { font-size: 12px; color: #999; margin-bottom: 12px; }
+  .plantilla-card { background: #fff; border-radius: 12px; border: 1px solid #e0e0e0; margin-bottom: 12px; overflow: hidden; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; cursor: pointer; gap: 10px; }
+  .card-title { font-size: 14px; font-weight: 600; color: #1a1a1a; flex: 1; line-height: 1.3; }
+  .card-tag { font-size: 10px; background: #f0f0f0; color: #666; padding: 3px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; flex-shrink: 0; }
+  .card-arrow { font-size: 11px; color: #bbb; flex-shrink: 0; transition: transform 0.2s; }
+  .card-arrow.open { transform: rotate(180deg); }
+  .card-body { padding: 0 16px 16px; display: none; }
+  .card-body.open { display: block; }
+  .plantilla-text { font-size: 13px; line-height: 1.75; white-space: pre-wrap; background: #f9f9f9; border: 1px solid #e8e8e8; border-radius: 8px; padding: 14px; color: #1a1a1a; margin-bottom: 12px; word-break: break-word; }
+  .copy-btn { width: 100%; padding: 12px; border-radius: 8px; border: 1.5px solid #6B1A2A; background: #fff; font-size: 14px; cursor: pointer; font-weight: 600; color: #6B1A2A; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+  .copy-btn:active, .copy-btn.copied { background: #6B1A2A; color: #fff; }
+  .empty { text-align: center; color: #999; font-size: 14px; padding: 40px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Plantillas de Cursos</h1>
+  <p>Coach Estético</p>
+</header>
+
+<div class="body-wrap">
+  <input class="search-bar" type="search" id="search" placeholder="Buscar plantilla..." oninput="filtrar()" autocomplete="off" autocorrect="off" spellcheck="false">
+
+  <div class="tabs">
+    <div class="tab active" onclick="setTab('todos',this)">Todos</div>
+    <div class="tab" onclick="setTab('diplomado',this)">Diplomado</div>
+    <div class="tab" onclick="setTab('premium',this)">Premium</div>
+    <div class="tab" onclick="setTab('esencial',this)">Esencial</div>
+    <div class="tab" onclick="setTab('masterclass',this)">Masterclass</div>
+    <div class="tab" onclick="setTab('express',this)">Express</div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div id="lista"></div>
+</div>
+
+<script>
+const plantillas = [
+
+  // ─── PREMIUM (orden exacto solicitado) ─────────────────────────────────────
+  {
+    titulo: "Acné Expert Training – Info completa",
+    categoria: "premium",
+    texto: `🚀 Acné Expert Training
+
+💡 Lo que vas a dominar
+✅ Cómo diagnosticar por lesiones con Método Coach Estético (comedogénico, papuloso, pustuloso, nodular)
+✅ Cómo diseñar programas descongestivos, antiinflamatorios, despigmentantes y cicatrizantes
+✅ Cómo integrar limpieza, aparatología y peeling según el tipo de acné
+✅ Cómo usar Lámpara de Wood y microscopio digital como herramientas de diagnóstico
+✅ Cómo manejar complicaciones y armar programas profesionales con criterio real
+
+📚 Resumen del temario
+
+Nivel I – Intro al Acné y Protocolización por Lesiones
+• Diagnóstico por lesiones con Método Coach Estético
+• Clasificación por lesiones, grados y causas
+• Lectura con Lámpara de Wood
+• Claves de protocolización: programas descongestivo/antiinflamatorio, seborregulador-queratolítico-antimicrobiano, despigmentante y cicatrices
+• Casuística: comedoniano, papuloso, pustuloso, atrófico
+
+Nivel II – Cleaning Set en Acné (Extracciones con criterio)
+• Extracción vs remoción y las 5 herramientas clave
+• Técnica de "punto de salida"
+• Elección de herramienta según tipo de lesión
+• Casos guiados: comedones, pápulas, pústulas y acné combinado
+• Videos prácticos con Hydrafacial
+
+Nivel III – Complicaciones Acneicas y Casos Difíciles
+• Acné quístico, abscesos, cicatrices y queloides
+• PIPA e impacto psicológico
+• Acné resistente y reactivo: cómo abordarlo
+• Principios activos + guía de ácidos
+
+📥 Qué incluye
+🎓 +35 clases en video HD teórico-clínicas
+🎬 +10 videos prácticos de cabina real
+📘 +4 PDFs descargables (Diagnóstico y Protocolos, Cleaning Set, Complicaciones Acneicas y Guía de Ácidos)
+🧪 +5 casos clínicos guiados con resultados comparativos
+🗂️ Ficha editable de paciente con acné
+🎧 +2 audios complementarios
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Anatomía del HIFU – Info completa",
+    categoria: "premium",
+    texto: `🚀 Anatomía del HIFU: Más que un equipo
+
+💡 Lo que vas a dominar
+✅ La acción real del HIFU en epidermis, dermis, hipodermis y SMAS
+✅ Cómo mapear y demarcar zonas faciales y corporales según diagnóstico
+✅ El método Coach de distribución estratégica de disparos (lifting estructural)
+✅ Cómo configurar parámetros: energía, frecuencia, densidad y repetición
+✅ Diferencias entre transductores 1.5 / 3.0 / 4.5 / 8.0 / 13.0 mm y sus aplicaciones
+✅ Actualización completa: HIFU 7D, 12D MAX, 22D, Liposonix y multipunto
+
+📚 Resumen del temario
+
+Nivel I – Introducción al HIFU
+• Fundamentos, principios físicos y remodelación térmica
+• Alcance en epidermis, dermis, hipodermis y SMAS
+• Equipos portátiles vs profesionales y generaciones 2D, 3D, 4D
+• Transductores y sus funciones (1.5 a 13.0 mm)
+• Indicaciones faciales y corporales + contraindicaciones
+
+Nivel II – Casos de Éxito
+• Abordaje del envejecimiento facial con HIFU
+• Casos clínicos: arrugas periorbitales, nasogenianos, flacidez y fotoenvejecimiento
+• Demarcación facial paso a paso + técnica de malla
+
+Nivel III – Nuevos Alcances
+• Distribución avanzada de disparos con método Coach
+• Video práctica: demarcación facial real
+• Configuración de parámetros según zona
+
+Módulo Extra – Actualización HIFU 7D a 22D
+• Diferencias entre 7D, 12D, 22D y Liposonix
+• Técnicas avanzadas: radial, MP multipuntos y Liposonix corporal
+• Guías base para protocolos facial y corporal
+
+📥 Qué incluye
+🎓 +25 clases en video HD teórico-clínicas
+🎬 +3 videos prácticos (demarcación facial, distribución de disparos y lifting real)
+📘 3 PDFs descargables (Nivel I, Nivel II y distribución de disparos HIFU)
+🗂️ Guía comparativa de transductores y profundidades (7D, 12D MAX, 12D PRO 360, 22D y Liposonix)
+🧠 Casos clínicos: arrugas periorbitales, nasogenianos, flacidez y fotoenvejecimiento
+♻️ Actualización 7D–22D incluida
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Envejecimiento Expert Training – Info completa",
+    categoria: "premium",
+    texto: `🚀 Envejecimiento Expert Training
+
+💡 Lo que vas a dominar
+✅ La fisiología del envejecimiento cutáneo y cómo diferenciarlo por tipo
+✅ Cómo distinguir arrugas, flacidez y fotoenvejecimiento con criterio diagnóstico
+✅ Cómo aplicar electroestética con lógica clínica y resultados predecibles
+✅ Cómo crear protocolos de rejuvenecimiento facial integrales y combinados
+✅ Cómo elegir tecnologías y activos según el tipo de envejecimiento de cada paciente
+
+📚 Resumen del temario
+
+Nivel I – Rejuvenecimiento y Electroestética Aplicada
+• Fisiología del envejecimiento y diagnóstico diferencial
+• Fotoenvejecimiento y procesos celulares involucrados
+• Las 7 claves de oro para aplicar electroestética con criterio
+• Introducción aplicada a: Dermapen, Radiofrecuencia, HIFU, Plasma Pen, Microdermoabrasión, Electroestimuladores y Altafrecuencia + Máscara LED
+
+Nivel II – Técnicas de Rejuvenecimiento
+• Diagnóstico diferencial de signos de envejecimiento
+• Protocolización estética vs médica
+• ABC del abordaje: desde la piel y desde la necesidad
+• Combinación lógica de tecnologías estéticas
+
+📥 Qué incluye
+🎓 +30 clases en video HD teórico-clínicas
+🎬 +2 videos prácticos (Dermapen en Contorno de Ojos + Peeling Químico en Contorno de Ojos)
+📘 3 PDFs descargables (Electroestética Aplicada, Técnicas de Rejuvenecimiento y Contorno de Ojos y Boca)
+🧪 Casos clínicos: flacidez, arrugas orbiculares, pigmentación senil y daño solar
+🗂️ Guía comparativa de aparatología por objetivo y profundidad
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Formación en Cosmiatría Profesional e Internacional – Info completa",
+    categoria: "premium",
+    texto: `🚀 Formación en Cosmiatría Profesional e Internacional
+
+💡 Lo que vas a dominar
+✅ Cómo diagnosticar la piel con criterio clínico real usando Lámpara de Wood y microscopio digital
+✅ Cómo diseñar protocolos seguros y estructurados para acné, manchas y envejecimiento
+✅ Cómo armar historias clínicas y programas de tratamiento profesionales
+✅ Cómo trabajar con principios activos, aparatología y peeling químico con lógica clínica
+✅ Cómo diferenciarte en el mercado con una formación integral y actualizada
+
+📥 Qué incluye
+🎓 +35 clases en video HD teórico-clínicas
+🎬 +6 videos prácticos de procedimientos reales
+📘 +4 PDFs descargables (cosmiatría, biotipos, principios activos y protocolos por afección)
+🗂️ +2 fichas editables: Historia Clínica Estética + Plan de Tratamiento Cosmiátrico
+🧠 Casos clínicos: acné, pigmentación, envejecimiento y sensibilidad
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Formación Profesional en Peeling Químico – Info completa",
+    categoria: "premium",
+    texto: `🚀 Formación Profesional en Peeling Químico
+
+💡 Lo que vas a dominar
+✅ Cómo clasificar y elegir el ácido correcto según biotipo, fototipo y afección
+✅ Técnicas de aplicación: monoácido, combinada, capping, mapeo y limpieza química
+✅ Cómo diseñar protocolos para acné, manchas, envejecimiento, rosácea y estrías
+✅ Cómo gestionar complicaciones y neutralizar peelings con seguridad
+✅ Cómo integrar el peeling químico con otras técnicas para potenciar resultados
+
+📥 Qué incluye
+🎓 +40 clases en video HD teórico-clínicas
+🎬 +5 videos prácticos de aplicación y técnica (monoácido, combinada, capping, limpieza química, vehículo glicólico + fítico)
+📘 +10 PDFs descargables (historia, fundamentos, clasificación de ácidos, técnicas, casos clínicos y seguridad)
+🗂️ Ficha editable de protocolo de tratamiento
+🧠 Casos clínicos: melanosis, acné, envejecimiento, rosácea y zona íntima
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Master Training en Diagnóstico Estético Facial – Info completa",
+    categoria: "premium",
+    texto: `🚀 Master Training en Diagnóstico Estético Facial
+
+💡 Lo que vas a dominar
+✅ Cómo reconocer biotipos, fototipos y afecciones cutáneas con criterio profesional
+✅ Cómo construir historias clínicas completas y transformar la consulta en herramienta de fidelización
+✅ Cómo usar Lámpara de Wood, microscopio digital y dermatoscopio en consulta real
+✅ Cómo aplicar el Método Brújula para estructurar la primera consulta
+✅ Cómo pasar de observar una piel a interpretarla clínicamente
+
+📚 Resumen del temario
+
+Nivel I – Base Anatómica y Diagnóstica
+• Anatomía de la epidermis, dermis e hipodermis
+• Anexos cutáneos y musculatura facial de expresión
+• Barrera epidérmica y fisiología funcional
+• Biotipos y fototipos cutáneos: características y comportamiento
+• Influencia hormonal y orgánica sobre la piel
+• Diagnóstico al tacto e instrumental (microscopio digital, Lámpara de Wood y dermatoscopio)
+• Historia médica y estética, consentimiento informado y fotografía diagnóstica
+
+Nivel II – Método Brújula del Diagnóstico
+• Estructura completa del Método Brújula para consultas profesionales
+• El ciclo de elección del paciente: cómo pensar y guiar la consulta
+• Estrategia y manejo de consultas vía WhatsApp
+• El espacio físico y la experiencia del diagnóstico
+• Cómo sostener el vínculo con el paciente
+
+📥 Qué incluye
+🎓 +20 clases en video HD teórico-clínicas
+🎬 +3 videos prácticos (diagnóstico al tacto, uso de Lámpara de Wood y Método Brújula)
+📘 2 PDFs descargables (Nivel I + Método Brújula del Diagnóstico)
+🗂️ 2 fichas editables: Historia Médica y Estética + Ficha de Diagnóstico y Propuesta de Tratamiento
+🧪 Casos clínicos: pieles pigmentadas, acneicas, sensibles y envejecidas
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Melanosis Expert Training – Info completa",
+    categoria: "premium",
+    texto: `🚀 Melanosis Expert Training
+
+💡 Lo que vas a dominar
+✅ La bioquímica de la melanogénesis y la retromelanosis desde la base
+✅ Cómo diagnosticar pigmentaciones con Lámpara de Wood y criterio clínico
+✅ Cómo aplicar peelings despigmentantes con seguridad real según fototipo
+✅ Cómo diseñar programas de tratamiento para manchas resistentes sin dañar la piel
+✅ Cómo armar domiciliarios de mantenimiento que sostengan los resultados
+
+📚 Resumen del temario
+
+Nivel I – De la Melanosis a la Retromelanosis
+• Introducción y concepto de Retromelanosis
+• Ciclo de la melanogénesis y formación de manchas
+• Diagnóstico con Lámpara de Wood: interpretación visual
+• 4 claves clínicas para lograr resultados
+• Armado de protocolos con Peeling Químico, Tecnologías y Tratamiento Domiciliar
+• Principios activos y ácidos para pigmentación
+• Creación de programa de tratamiento completo
+
+Nivel II – Técnicas Despigmentantes
+• Bases de la pigmentación constitutiva y fototipos
+• Estrategia despigmentante y elección de activos
+• Aclarado químico y uso de peelings despigmentantes
+
+Nivel III – Manejo de la Pigmentación
+• Armado del programa de tratamiento integral
+• Los "NO" definitivos en pigmentación
+• Casos clínicos: melanosis resistente, melasma y combinaciones
+
+📥 Qué incluye
+🎓 +25 clases en video HD teórico-clínicas
+🎬 1 video práctico: Técnica de Peeling Químico Combinado para Despigmentar
+📘 +8 PDFs descargables (Nivel I, PDF Completo, PDF Manchas, Ácidos Despigmentantes, Pieles Hiperpigmentadas, Nivel II, Técnicas Despigmentantes y Manejo de la Pigmentación)
+🧪 Casos clínicos: pigmentaciones resistentes, melasma e hiperpigmentaciones postinflamatorias
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Microneedling PRO: Entrenamiento Intensivo en Dermapen – Info completa",
+    categoria: "premium",
+    texto: `🚀 Microneedling PRO: Entrenamiento Intensivo en Dermapen
+
+💡 Lo que vas a dominar
+✅ Fundamentos reales del microneedling: técnica, no aparato
+✅ Diferencias entre Dermaroller, Dermapen y Terapia Transdérmica
+✅ Cómo definir profundidades según objetivo clínico, no por zona
+✅ Técnicas reales: punteada, arrastre, mapeo facial, contorno de ojos y labios
+✅ Combinaciones seguras con activos, hilos líquidos, nanobotox y efecto glow
+
+📚 Resumen del temario
+
+Nivel I – Inmersión en el Microneedling
+• Fundamentos: "No es el aparato, es la técnica"
+• Diferencias entre Dermaroller, Dermapen y Terapia Transdérmica
+• Tipos de agujas, puntas y número de needlings
+• Técnica punteada vs técnica arrastre
+• Profundidad vs objetivo: rejuvenecimiento, acné, manchas, estrías
+• Modelos de equipos: A1W, N2, M7, A6, Hydrapen, X5, Nano
+• Mapeo facial y creación de protocolos personalizados
+
+Nivel II – Protocolos Full Face
+• Video práctico: Rejuvenecimiento
+• Video práctico: Pasadas
+• Video práctico: Cuello y Escote
+• Video práctico: Técnica Arrastre
+• Video práctico: Dermapen Base
+• Video práctico: Contorno de Ojos
+• Protocolo en Labios
+
+Nivel III – Técnicas con Hilos Cosmetológicos y Renovación Celular
+• Técnica de tensado facial y relleno de arrugas
+• Productos: hilos líquidos, sólidos y nube
+• Nanobotox, polvo de cristal, pool nutritivo y efecto glow
+• Casos clínicos, combinaciones y protocolos avanzados
+
+📥 Qué incluye
+🎓 +20 clases en video HD teórico-clínicas
+🎬 +5 videos prácticos de cabina real
+📘 2 PDFs descargables: PDF Completo Dermapen + Nivel II Hilos y Tendencias Glow
+🗂️ Ficha editable de protocolo de tratamiento
+🧠 Casos clínicos en video: estrías, BB Glow, acné, manchas y rejuvenecimiento
+♻️ Actualización anual garantizada
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Consultor(a) Skin Care – Info completa",
+    categoria: "premium",
+    texto: `🚀 Consultor(a) Skin Care
+
+💡 Lo que vas a dominar
+✅ Cómo desarrollar ojo clínico y lógica diagnóstica digital (por cámara/fotos)
+✅ Cómo recomendar rutinas y principios activos con criterio profesional real
+✅ Cómo estructurar y cobrar consultoría como producto de alto valor
+✅ Cómo atraer pacientes de otros países y atender de forma online
+✅ Cómo dejar de responder consultas gratis y monetizar tu conocimiento
+
+📚 Resumen del temario
+
+Nivel 1 – Ojo Clínico y Diagnóstico Digital
+• Módulo 1: Mentalidad Clínica del Consultor de Piel (diagnóstico digital, alcances y ética)
+• Módulo 2: Ojo Clínico Digital (observación por cámara + lectura cutánea por zonas)
+• Módulo 3: Diagnóstico por Necesidad (acné, manchas, envejecimiento, piel reactiva)
+
+Nivel 2 – Principios Activos, Marcas y Recomendación Profesional
+• Módulo 4: Dermocosmética Aplicada (principios activos, vehículos, concentraciones y compatibilidades)
+• Módulo 5: Diseño de Rutinas Profesionales AM/PM
+• Módulo 6: Sistema de Recomendación por Marcas (sin convertirte en catálogo)
+
+Nivel 3 – Consultoría Rentable + Marketing + Captación
+• Módulo 7: Consultoría Premium (servicio, guion, precios y paquetes)
+• Módulo 8: Atracción de Consultas y Publicidad Paga (contenido + embudo + campañas)
+
+📥 Qué incluye
+🎓 8 clases en vivo de 2 horas + grabaciones disponibles
+📘 Materiales descargables en cada módulo
+🔓 Acceso ilimitado a las grabaciones desde el campus virtual`
+  },
+
+  // ─── ESENCIAL (orden exacto solicitado) ────────────────────────────────────
+  {
+    titulo: "Abordaje Inteligente de Estrías – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Abordaje Inteligente de Estrías
+
+💡 Lo que vas a dominar
+✅ Cómo diagnosticar estrías por color, vascularización y nivel de atrofia
+✅ La fisiología de la reparación cutánea y cómo guiarla clínicamente
+✅ Protocolos combinados: peeling químico, radiofrecuencia, microneedling y micropuntura
+✅ Cómo adaptar el tratamiento según fase evolutiva de la estría
+✅ Cómo estructurar programas seguros y con resultados medibles
+
+📚 Resumen del temario
+
+Módulo Único – Abordaje Inteligente de Estrías
+• Diagnóstico clínico por color, vascularización, atrofia y zona
+• Abordaje con distintas tecnologías: peeling químico, radiofrecuencia, microneedling y micropuntura
+• Fases de cicatrización cutánea y estrategia terapéutica por fase
+• Protocolos combinados seguros y personalizados
+
+📥 Qué incluye
+🎓 +10 clases en video HD teórico-clínicas
+📘 2 PDFs descargables: Clase de Abordaje con Micropuntura + FAQ Mini Clase de Micropuntura en Estrías
+🧾 Formatos clínicos profesionales: Ficha de Evaluación Clínica + Checklist de Evaluación Inicial
+🧠 Casos clínicos con comparativas de resultados y seguimiento evolutivo
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Acné Activo con Dermapen – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Acné Activo con Dermapen
+
+💡 Lo que vas a dominar
+✅ Cuándo el Dermapen es viable en acné activo y cuándo debe postponerse
+✅ Qué profundidad, frecuencia y técnica usar sin agravar lesiones
+✅ Cómo elegir y combinar principios activos específicos para acné
+✅ Cómo estructurar un programa de varias sesiones combinadas
+✅ Cómo documentar correctamente con consentimiento informado profesional
+
+📚 Resumen del temario
+
+Módulo 1 – Fundamentos del Dermapen en el Abordaje del Acné Activo
+• Introducción y visión estratégica: "No existe una técnica que lo resuelva todo"
+• El acné como afección abordable con Dermapen
+• El Dermapen como herramienta: beneficios y límites
+• Técnica y protocolización en sesión
+• Armado de programas de varias sesiones y combinaciones seguras
+
+📥 Qué incluye
+🎓 +8 clases en video HD teórico-clínicas
+🎬 1 demostración práctica de técnica en sesión real
+📘 3 PDFs descargables: Consentimiento Informado + Guía de Principios Activos para el Acné + PDF Clase
+🧪 Casos clínicos: acné papuloso, pustuloso y combinado
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Actualización en Despigmentación – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Actualización en Despigmentación
+
+💡 Lo que vas a dominar
+✅ La nueva lógica del tratamiento integral: preparar, despigmentar y regenerar
+✅ Cómo integrar técnicas regenerativas y nutricosmética al protocolo despigmentante
+✅ Cómo tratar pigmentaciones resistentes según fototipo con seguridad real
+✅ Cómo abordar melasma, pigmentación post embarazo, post rosácea y zona íntima
+✅ La diferencia entre tratamiento regenerativo y tirosinasa dependiente
+
+📚 Resumen del temario
+
+Módulo 1 – Abordaje con Técnicas de Regeneración Cutánea (Dianela Draganov)
+• Regenerar para despigmentar: la lógica del nuevo abordaje
+• La mancha como depósito de melanina
+• Diferencia entre métodos agresivos vs regenerativos
+• Ciclo celular, matriz extracelular e inflamación oxidativa
+• Método "Preparar + Despigmentar + Regenerar"
+
+Módulo 2 – Nutricosméticos y Activos en el Tratamiento Despigmentante (Dra. Israelina Peña)
+• Introducción a la Nutricosmética y cosmeceúticos
+• Fisiología hormonal y pigmentaria
+• Principios activos fundamentales
+• Casos clínicos: melasma, acné reincidente y rosácea
+
+Módulo 3 – Inmersión en Pigmentación Resistente
+• Ciclo de la melanogénesis y depósitos de melanina
+• Diferencia entre pigmentaciones suaves y resistentes
+• Estrategia en fototipos altos
+• Abordaje de pigmentación postembarazo y zona íntima
+
+📥 Qué incluye
+🎓 +33 clases en video HD (Dianela Draganov + Dra. Israelina Peña)
+🎬 Casos clínicos guiados: melasma, post acné reincidente, post rosácea, post embarazo y zona íntima
+📘 +3 PDFs descargables (mascarillas regenerativas, guía de propuestas y PDF base de clase)
+🎧 1 audio complementario exclusivo de cierre
+🧩 2 módulos de bonos temáticos (suplementos + abordaje de ojeras)
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Actualización en Peeling Químico y Ácidos – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Actualización en Peeling Químico y Ácidos
+
+💡 Lo que vas a dominar
+✅ Cómo seleccionar el ácido correcto y en qué concentración según diagnóstico
+✅ Técnicas de aplicación profesional con seguridad y criterio clínico
+✅ Cómo diferenciar peelings para acné, manchas, flacidez y regeneración
+✅ Cómo integrar peelings con otras tecnologías estéticas
+✅ Pre y post peeling: preparación cutánea y acidificación de la piel como estrategia
+
+📚 Resumen del temario
+• La piel y su relación con el peeling
+• Lectura y características de un ácido
+• Contraindicaciones al peeling químico
+• Método Coach Estético para creación de protocolos
+• Los Alfa Hidroxiácidos y Beta Hidroxiácido (Ácido Salicílico)
+• Pre y post peeling: qué hacer con el paciente
+• Tratamiento Domiciliar: acidificando la piel
+• Técnica de aplicación y herramientas paso a paso
+• Complicaciones y quemaduras: qué hacer
+• Conclusiones y recomendaciones finales
+
+📥 Qué incluye
+🎓 Clases en video HD teórico-clínicas
+📘 PDF Técnicas de Peeling Químico
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Electroestética Facial – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Electroestética Facial Profesional
+
+💡 Lo que vas a dominar
+✅ La base electrofísica detrás de cada aparatología estética
+✅ Cómo clasificar equipos por gama y función real
+✅ Los fundamentos de técnicas mecánicas, térmicas, eléctricas y lumínicas
+✅ Cómo construir protocolos combinados por necesidad estética y biotipo
+✅ Cuándo usar cada equipo y para qué caso clínico específico
+
+📚 Resumen del temario
+
+Nivel I – Electroestética Aplicada
+• Categorización Coach Estético: gama base, media y alta
+• Técnicas faciales: peeling mecánico, desincrustante, sonoforesis, electroporación, iontoforesis, mesoterapia, microneedling, técnicas estimulantes y fototerapia
+• Creación de protocolos combinados
+• Protocolos base: microdermoabrasión, peeling ultrasónico, hidrodermoabrasión, radiofrecuencia, electroestimulación, máscara térmica y vapor de ozono
+
+Nivel II – Técnicas con Aparatologías
+• Diferencia entre aparatologías y productos cosméticos
+• Tecnologías aplicadas a: acné, manchas, rejuvenecimiento y flacidez
+• Criterio para combinar tecnologías y evitar sobreuso
+
+📥 Qué incluye
+🎓 +25 clases en video HD teórico-clínicas
+🎧 1 audio de cierre con conclusiones clínicas
+📘 2 PDFs descargables (Electroestética Nivel I + Técnicas con Aparatologías)
+🧪 Protocolos base demostrativos (microdermoabrasión, RF, hidrodermoabrasión y electroestimulación)
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Hidrafacial – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Hidrafacial – Limpieza Facial Profesional 7 en 1
+
+💡 Lo que vas a dominar
+✅ Cómo funciona el Hidrafacial y qué hace cada cabezal y suero
+✅ Cómo construir protocolos combinados seguros con la técnica 7 en 1
+✅ Cómo integrar el Hidrafacial a tratamientos de limpieza, rejuvenecimiento y regeneración
+✅ Cómo adaptar la técnica según biotipo, lesión y objetivo clínico
+✅ Cómo combinar Hidrafacial con peeling químico y radiofrecuencia
+
+📚 Resumen del temario
+• Funcionamiento, fases y aplicación de la hidrodermoabrasión profesional
+• Acción real de cada cabezal y suero sobre la piel
+• Cómo controlar presión, flujo y secuencia según tipo de piel
+• Protocolos combinados para diferentes biotipos y necesidades
+• Casos clínicos: acné, pigmentación y pieles desvitalizadas
+
+📥 Qué incluye
+🎓 +10 clases en video HD teórico-clínicas
+🎬 +2 demostraciones prácticas (limpieza facial profesional + protocolo 7 en 1 por biotipo)
+📘 1 PDF descargable: Guía de Protocolos Hidrafacial y Combinaciones Seguras
+🧠 Casos clínicos en clase
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Lámpara de Wood – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Lámpara de Wood – Diagnóstico Clínico Real
+
+💡 Lo que vas a dominar
+✅ Cómo interpretar los diferentes patrones lumínicos en piel con criterio profesional
+✅ Cómo preparar la piel y realizar una lectura correcta
+✅ Cómo integrar la Wood al diagnóstico y al protocolo estético
+✅ Cómo diagnosticar pieles acneicas, pigmentadas y sensibilizadas con precisión
+✅ Cómo usarla como herramienta de comunicación y marketing visual con el paciente
+
+📚 Resumen del temario
+
+Módulo 1 – Fundamentos Diagnósticos y Preparación Profesional
+• Introducción al diagnóstico con Lámpara de Wood
+• ¿Por qué la Wood debe estar presente en tu cabina?
+• Herramientas del diagnóstico y consideraciones principales
+• Preparando la piel para su lectura
+
+Módulo 2 – Lectura Clínica, Demostración Práctica y Aplicación Estratégica
+• Lectura de la Lámpara de Wood: colores y patrones
+• Demostración en piel acneica activa
+• Demostración en pigmentación y demarcación
+
+📥 Qué incluye
+🎓 +10 clases en video HD teórico-prácticas
+🎬 +3 demostraciones prácticas (uso general, acné activo y pigmentación)
+📘 PDF descargable: Guía de Referencia – Lectura y Colores en Lámpara de Wood
+🧪 Casos clínicos reales: piel acneica, pigmentada y sensibilizada
+🎁 Bono: Introducción al uso del Microscopio Digital
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Limpiezas Faciales – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Limpiezas Faciales – La técnica más básica, con el criterio que pocos dominan
+
+💡 Lo que vas a dominar
+✅ Los distintos tipos de limpieza facial y cuándo aplicar cada uno
+✅ Cómo combinar técnicas manuales y tecnológicas según biotipo y lesiones
+✅ La diferencia real entre extracción, desincrustación y remoción
+✅ Cómo preparar, tratar y cerrar una limpieza facial con criterio clínico
+✅ Cómo armar el domiciliario post sesión para sostener los resultados
+
+📚 Resumen del temario
+
+Módulo 1 – La Base de las Limpiezas Profesionales
+• Qué es realmente una limpieza facial y qué abarca
+• Diferencias entre extracción, desincrustación y remoción
+• Lesiones cutáneas sebáceas: clasificación y abordaje
+• Tipos: minifacial, simple y profunda
+• Herramientas y técnicas correctas para cada caso
+• Comparativa: vapor de ozono vs máscara térmica
+• Uso de sacacomedones manuales y eléctricos
+
+Módulo 2 – Una Combinación para Cada Caso
+• La piel como sistema inteligente: cómo responde a cada técnica
+• Diagnóstico pre-limpieza: biotipo, lesiones, sensibilidad
+• Hidrapeel, hidrodermo y hidromicro: diferenciación
+• Preparación de la piel y 5 etapas de la limpieza facial
+• Casos clínicos con comparativas visuales
+
+📥 Qué incluye
+🎓 +20 clases en video HD teórico-prácticas
+🎬 4 videos prácticos (microdermoabrasión, enzimática + sacacomedón, limpieza acneica Parte 1 y Parte 2)
+📘 4 PDFs descargables (recomendaciones para pacientes, ficha de anamnesis, glosario de términos y guía complementaria)
+🧠 Casos clínicos con comparativas visuales
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Perfeccionamiento en Dermapen – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Perfeccionamiento en Dermapen
+
+💡 Lo que vas a dominar
+✅ Cómo mapear el rostro clínicamente por zonas y objetivos
+✅ Qué profundidad real usar según biotipo, lesión y tratamiento
+✅ Cómo elegir correctamente puntas de estimulación o canalización
+✅ Cuántas pasadas realizar para lograr resultados homogéneos y seguros
+✅ Cómo diseñar tratamientos personalizados para acné, melanosis, envejecimiento y cicatrices
+
+📚 Resumen del temario
+
+Módulo 1 – Mapeo y Diseño de Protocolos Personalizados
+• Profundidad real en microneedling: mitos vs alcances clínicos
+• Tipos de puntas y su elección según caso
+• Técnica de mapeo facial por zonas
+• Diseño de tratamientos personalizados
+• Mapeo aplicado en acné, melanosis, envejecimiento y cicatrices
+
+Módulo 2 – Abordaje del Acné Activo con Dermapen
+• Estrategia clínica del microneedling en acné
+• Técnica y protocolización en sesión
+• Armado de programas combinados por sesiones
+• Casos reales y efectividad según tipo de acné
+
+📥 Qué incluye
+🎓 +8 clases en video HD técnico-clínicas
+🎬 Video práctico completo Full Face y contorno de ojos
+📘 PDFs descargables: técnica de mapeo + ficha técnica imprimible
+🧠 Casos clínicos explicados paso a paso
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Plasma Pen – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Plasma Pen y Electrolifting Profesional
+
+💡 Lo que vas a dominar
+✅ La diferencia real entre Plasma Pen, Dermalift y Electrolifting
+✅ Técnicas profesionales: punteada, cascada, plasma plano, sliding, dragging y tapping
+✅ Protocolos completos para párpados, flacidez, acné, arrugas y estrías
+✅ El proceso biológico del fibroblasto y la retracción dérmica
+✅ Cómo trabajar zonas sensibles con seguridad y marcación guiada
+
+📚 Resumen del temario
+
+Módulo 1 – Fibroblast y Plasma Pen
+• Indicaciones y técnicas clínicas
+• Diferencias entre Plasma Pen y Dermalift
+• Zonas de aplicación: facial y corporal
+• Protocolos: párpados, flacidez, lesiones, hiperpigmentaciones
+• Bioseguridad y contraindicaciones
+• Cuidados pre y post tratamiento
+
+Módulo 2 – Electrolifting Profesional
+• Diferencias entre Electrolifting, Fibroblasting y Plasma Frío
+• Técnicas según tipo de cabezal
+• Protocolos: surco nasogeniano, acné activo, cicatrices, bolsas palpebrales, arrugas profundas y estrías
+
+📥 Qué incluye
+🎓 +18 clases en video HD teórico-clínicas
+🎬 +4 demostraciones prácticas (fibroblast en párpados, sliding, dragging y tapping)
+📘 PDF descargable: Protocolos Fibroblast y Plasma Pen
+🧠 Guía de cuidados domiciliarios y precauciones clínicas
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Radiofrecuencias – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Radiofrecuencias – Dominio técnico y clínico
+
+💡 Lo que vas a dominar
+✅ Los fundamentos físicos reales de la radiofrecuencia y su efecto biológico
+✅ Las diferencias entre RF dispersa, focal y fraccionada
+✅ Cómo manejar energía en joules, profundidad y combinaciones seguras con crioterapia
+✅ Cómo configurar parámetros según zona facial o corporal
+✅ Cómo dejar de aplicar de forma empírica y trabajar con lógica clínica
+
+📚 Resumen del temario
+
+Nivel I – Definiciones y Alcances
+• Definiciones, potencia y relación energía–frecuencia
+• Evolución tecnológica: dispersa, focal y fraccionada
+• Diferencias: RF microneedling vs RF tap
+• Profundidad vs joules: cómo interpretar y configurar
+• Combinaciones seguras: RF + Crioterapia
+• Contraindicaciones y abordaje de pigmentación y acné
+
+Nivel II – Casos de Éxito y Técnicas Aplicadas
+• Técnicas en movimiento: dispersa, focalizada y fraccionada
+• Diagnóstico pre-tratamiento y preparación de la piel
+• Técnica dispersa con CrioRF (demostración práctica)
+• Sesión completa de RF fraccionada paso a paso
+• Distribución de energía por zona
+
+📥 Qué incluye
+🎓 +20 clases en video HD teórico-clínicas
+🎬 +6 demostraciones prácticas (RF fraccionada, CrioRF, distribución de joules y sesión completa)
+📘 2 PDFs descargables (Nivel I – Definiciones y Alcances + Nivel II – Técnicas y Casos de Éxito)
+🧪 Casos clínicos: rostro, cuello, escote, papada y corporal
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Tecnologías Corporales – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Tecnologías Corporales – Técnicas en Aparatología
+
+💡 Lo que vas a dominar
+✅ Los principios científicos y el uso clínico de las aparatologías estéticas
+✅ Las leyes fundamentales aplicadas (Arndt-Schulz, Grotthus y Bunsen)
+✅ Cómo clasificar equipos por gama base, media y alta con criterio real
+✅ Tecnologías para acné, manchas, rejuvenecimiento, flacidez y regeneración
+✅ Cómo abordar corporalmente: tecnologías reductivas, moldeadoras, musculares y P.E.F.E.
+
+📚 Resumen del temario
+• Bases teóricas y fundamentos electroestéticos
+• Clasificación profesional de aparatologías: gama base, media y alta
+• Aplicaciones clínicas por necesidad: acné, manchas, rejuvenecimiento, flacidez y tecnologías regenerativas
+• Abordaje corporal integral: tecnologías reductivas, moldeadoras, musculares y P.E.F.E.
+• Criterios de combinación y frecuencia de aplicación
+
+📥 Qué incluye
+🎓 Clase grabada (3–4 horas) con base teórico-clínica
+📘 PDF descargable: Técnicas en Aparatologías
+🎧 Segmentos de audio con conclusiones y recomendaciones finales
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Tratamientos Domiciliares – Info completa",
+    categoria: "esencial",
+    texto: `🚀 Tratamientos Domiciliares y Skin Care Profesional
+
+💡 Lo que vas a dominar
+✅ Diseñar rutinas reales y sostenibles según biotipo cutáneo
+✅ Elegir el vehículo y el activo ideal para cada tipo de piel
+✅ Estructurar un tratamiento domiciliario completo paso a paso
+✅ Educar al paciente y sostener los resultados entre sesiones
+✅ Armar rutinas personalizadas para pieles acneicas, pigmentadas, secas, envejecidas y deshidratadas
+
+📚 Resumen del temario
+
+Nivel I – Rutinas Domiciliarias y Skin Care
+• ¿Por qué "Skin Care" no es igual a tratamiento domiciliario?
+• Biotipo cutáneo y sus necesidades específicas
+• Diferencias entre vehículo y activo cosmético
+• Composición de una rutina domiciliaria profesional
+• Estrategia para el armado de rutinas personalizadas
+
+Nivel II – Tratamientos Domiciliarios Profesionales
+• Selección de principios activos según diagnóstico
+• Armado de tratamientos por caso clínico: pieles deshidratadas y engrosadas, acneicas, pigmentadas, secas y envejecidas
+
+📥 Qué incluye
+🎓 +15 clases en video HD teórico-clínicas
+📘 Material descargable en PDF
+🧴 Guías de armado profesional de rutinas
+🧠 Casos clínicos: rutinas completas por tipo de piel
+🔓 Acceso ilimitado al campus virtual`
+  },
+
+  // ─── MASTERCLASS (orden exacto solicitado) ─────────────────────────────────
+  {
+    titulo: "Inmersión en Secuelas Post Acné – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Inmersión en Secuelas Post Acné
+
+💡 Lo que vas a dominar
+✅ Cómo identificar y clasificar las secuelas post acné (atróficas, hipertróficas, pigmentadas)
+✅ Estrategias clínicas para regenerar piel atrófica de forma progresiva y segura
+✅ Cómo armar un protocolo por etapas para la recuperación cutánea real
+✅ Cómo usar peeling químico, Peel Mask y renovación celular en secuelas
+✅ Cómo evitar los errores más comunes que profundizan el daño
+
+📚 Contenidos principales
+
+Bloque 1 – Comprensión Clínica
+• Introducción a las secuelas post acné
+• Vista anatómica de la piel atrófica
+• Renovación celular y regeneración tisular
+
+Bloque 2 – Abordaje Técnico
+• Técnica estimulante "21 días después"
+• Protocolo general: abordaje por etapas
+• Casos reales: acné atrófico, hiperpigmentación post acné e hipertrofias
+
+Bloque 3 – Errores y Estrategias
+• Por qué la microdermoabrasión no siempre es la solución
+• Cómo preparar, estimular y reparar la piel post acné
+
+Bonus
+• Peel Mask profesional
+• Inmersión en la renovación celular con peeling químico
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórica + clínica con casos reales
+📘 2 bonus descargables: Peel Mask profesional + Guía de Renovación Celular con Peeling Químico
+🧠 1 protocolo clínico estructurado por etapas para regenerar piel atrófica
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Manejo de la Pigmentación con Peeling Químico – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Manejo de la Pigmentación con Peeling Químico
+
+💡 Lo que vas a dominar
+✅ Cómo diagnosticar melanosis y elegir el ácido despigmentante correcto
+✅ Cómo diseñar protocolos clínicos y domiciliarios para el manejo de la pigmentación
+✅ La diferencia entre un peeling estético y uno clínico desde la bioquímica
+✅ Cómo evitar los errores más comunes al tratar manchas con ácidos
+✅ Cómo estabilizar la melanina y sostener los resultados en el tiempo
+
+📚 Contenidos principales
+
+Bloque 1 – Diagnóstico Clínico y Evaluación
+• La melanosis y sus características
+• Manejo de los depósitos pigmentarios
+• Diagnóstico con Lámpara de Wood y demarcación facial
+
+Bloque 2 – Estrategia de Abordaje y Técnica
+• Armado de programas despigmentantes por etapas
+• Peeling químico: elección y función de los ácidos
+• Técnica ABC de clasificación de ácidos despigmentantes
+
+Bloque 3 – Errores, Precauciones y Casos Reales
+• Los "NO" definitivos en pieles pigmentadas
+• Protocolos y tratamientos domiciliarios de mantenimiento
+• Rondas de preguntas y respuestas en vivo (3 sesiones)
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) con protocolos y rondas de casos reales
+📘 2 materiales descargables: contenido teórico completo + guía de ácidos despigmentantes
+💡 Guía práctica profesional: protocolos clínicos y domiciliarios para la pigmentación
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Rosácea y Acné – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Rosácea y Acné – Masterclass
+
+💡 Lo que vas a dominar
+✅ Cómo diagnosticar, clasificar y tratar rosácea y acné sin agravar la barrera cutánea
+✅ La diferencia entre eritema, rosácea y acné inflamatorio con criterio clínico
+✅ Estrategias para tratar pieles reactivas e inflamadas sin generar daño
+✅ Cómo controlar la inflamación sin romper la barrera cutánea
+✅ Protocolos diferenciales para pieles sensibles con doble afección
+
+📚 Contenidos principales
+
+Bloque 1 – Comprensión Clínica
+• ¿Qué es la rosácea? Características y fisiopatología
+• Diagnóstico y ubicación básica de la rosácea
+• Diferencias entre rosácea y acné inflamatorio
+
+Bloque 2 – Protocolos y Diagnóstico Diferencial
+• Protocolo: Acné Rosácea Papulosa Difusa Grado 2
+• Protocolo: Acné Rosácea Grado 1
+• Protocolo: Rosácea Papulosa Grado 2
+• Protocolo de lesiones elementales
+• Protocolo de piel dañada y deshidratada
+• Protocolo de hiperreactividad cutánea
+• Cómo corregir un biotipo influyente
+
+Bloque 3 – Estrategias y Práctica Clínica
+• Protocolo para síntomas edematosos o eritematosos
+• Manejo progresivo de la inflamación
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórico-clínica con casos reales
+📘 PDF descargable: guía técnica Rosácea y Acné + protocolos diferenciales
+💡 Bloque de preguntas y respuestas con resolución de casos clínicos frecuentes
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Principios Activos con Dermapen – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Principios Activos con Dermapen – Masterclass
+
+💡 Lo que vas a dominar
+✅ Cómo elegir, clasificar y combinar principios activos con lógica profesional
+✅ Qué activos aplicar según objetivo: rejuvenecimiento, acné, manchas o estrías
+✅ Cómo integrar hilos líquidos, nanobotox y activos de tendencia con seguridad
+✅ Cómo evitar combinaciones incorrectas que comprometen el resultado
+✅ Protocolos reales Full Face y contorno de ojos con activos
+
+📚 Contenidos principales
+
+Módulo 1 – Fundamentos y Diagnóstico
+• Introducción clínica al Dermapen
+• Diagnóstico I y II: cómo leer la piel antes de pinchar
+• Clasificación clínica por tipo de piel (seca, acneica, pigmentada, envejecida)
+
+Módulo 2 – Principios Activos y Protocolos
+• Principios activos seguros y condicionados
+• Activos prohibidos y errores frecuentes
+• Protocolo base y protocolos específicos: acné, manchas y envejecimiento
+• Técnicas de aplicación diferenciadas según afección
+
+Módulo 3 – Integración Práctica
+• Preguntas y respuestas clínicas (2 bloques)
+• Video práctico: Dermapen Full Face y Contorno de Ojos
+• 6 claves cruciales para manejar Dermapen correctamente (BONUS)
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórica + demostración clínica real
+🎥 1 video práctico Full Face + contorno de ojos en paciente real
+📘 3 materiales descargables: PDF clase completa + Guía de Activos de Tendencia + Guía Complementaria de Principios Activos
+💡 Bloque de preguntas y respuestas con casos reales
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Protocolos en Fototipos Altos – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Protocolos en Fototipos Altos – Masterclass
+
+💡 Lo que vas a dominar
+✅ Cómo diseñar tratamientos efectivos y seguros en pieles con alta carga melanínica
+✅ Cómo protocolizar acné, pigmentación, rejuvenecimiento y estrías en fototipos III a V
+✅ Cómo evitar hiperpigmentación y sobreestimulación en pieles oscuras
+✅ Combinaciones seguras de técnicas y tecnologías para fototipos altos
+✅ Cómo adaptar peelings y aparatología sin provocar daño pigmentario
+
+📚 Contenidos principales
+
+Bloque 1 – Fundamentos Clínicos del Fototipo Alto
+• Introducción: entendiendo los fototipos III, IV y V
+• Diferencias estructurales y funcionales de la piel según su carga melanínica
+• Cómo interpretar las reacciones cutáneas en piel oscura
+• Audio guía: Pensando en los fototipos
+
+Bloque 2 – Protocolización por Afección
+• Técnicas para acné en fototipo alto
+• Armado de protocolos domiciliarios y clínicos
+• Abordaje de melanosis en fototipo alto
+• Técnicas despigmentantes y rejuvenecedoras seguras
+
+Bloque 3 – Casos y Abordaje Corporal
+• Abordaje diferencial de estrías en piel oscura
+• PDF Estrías + PDF Protocolo Estrías Fototipo Alto
+• Limitaciones y posibilidades clínicas: "¿Qué podemos y qué no?"
+• Recomendaciones finales y conclusiones
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) con protocolos clínicos adaptados por afección
+📘 3 materiales descargables: Protocolos y Fototipos III–V + Estrías + Estrías en Fototipo Alto
+🎧 1 audio guía: reflexión clínica sobre el pensamiento en fototipos
+💡 Protocolos adaptados y combinaciones seguras
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Química Cosmética – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Química Cosmética – Masterclass
+
+💡 Lo que vas a dominar
+✅ Cómo actúan los cosméticos sobre la piel desde su base química
+✅ Cómo leer etiquetas con nomenclatura INCI y elegir productos con criterio
+✅ La diferencia entre cosmético, cosmeceútico y principio activo
+✅ Cómo seleccionar activos y combinaciones seguras según tipo de piel y necesidad
+✅ Por qué el producto no hace magia: la química explica los resultados
+
+📚 Contenidos principales
+
+Bloque 1 – Fundamentos de la Química en Cosmética
+• ¿Qué son las sustancias químicas?
+• Origen de los ingredientes cosméticos
+
+Bloque 2 – Bases y Funciones de los Cosméticos
+• Soluciones, solutos y disolventes
+• Tipos de geles y sus características
+• Emulsiones: fases, estabilidad y comportamiento
+
+Bloque 3 – Tipos de Cosméticos según Función
+• Hidratantes, humectantes, oclusivos, emolientes y nutritivos
+• Cómo actúan en la piel y cuándo indicarlos
+
+Bloque 4 – Principios Activos y Aplicaciones Clínicas
+• Antisépticos, descongestivos y antioxidantes
+• Anti-age y estimulantes de fibroblastos
+• Renovadores celulares, despigmentantes y seborreguladores
+• Regeneradores, anti-edema y circulatorios
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórico-práctica con enfoque clínico y cosmético
+📘 Material descargable completo: Química Cosmética Aplicada a la Estética Profesional
+🧪 Ejemplos reales de activos y combinaciones seguras
+💡 Criterios de selección profesional según tipo de piel y necesidad
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Rebrote Acneico – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Rebrote Acneico – Masterclass
+
+💡 Lo que vas a dominar
+✅ Por qué el acné vuelve y cómo controlarlo desde la biología cutánea
+✅ El manejo integral del acné persistente: diagnóstico fisiopatológico y tratamiento real
+✅ Cómo estructurar un programa de limpieza, tratamiento y mantenimiento para evitar recaídas
+✅ Cómo estabilizar la barrera cutánea para frenar el ciclo del rebrote
+✅ La diferencia entre secar el acné e interpretarlo con criterio clínico
+
+📚 Contenidos principales
+
+Bloque 1 – Patogenia del Acné y Causas del Rebrote
+• Fisiología del folículo pilosebáceo y papel del sebo
+• Cutibacterium acnes, respuesta inflamatoria y formación de lesiones
+• Comprensión biológica del acné persistente
+
+Bloque 2 – Diagnóstico y Limpieza Profesional
+• Identificación de causas internas y externas del rebrote
+• Métodos de limpieza en acné activo: extracción, Hidrafacial, oxigenación
+• Demostración clínica comparativa
+
+Bloque 3 – Estrategia Terapéutica y Mantenimiento
+• Estructura del programa en consultorio y domiciliario
+• Selección de activos seborreguladores y antiinflamatorios
+• Diseño de rutinas sostenibles para estabilizar la piel
+
+Bloque 4 – Factores Agravantes y Prevención
+• Reconocimiento de influencias hormonales, ambientales y cosméticas
+• Corrección de hábitos que perpetúan la inflamación y los brotes
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórica + análisis clínico con casos reales
+📘 PDF descargable: Rebrote Acneico – Patogenia, Diagnóstico y Tratamiento
+💡 Guía profesional paso a paso: programa de limpieza, tratamiento y mantenimiento
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Reestructuración de Pieles – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Reestructuración de Pieles – Masterclass
+
+💡 Lo que vas a dominar
+✅ Cómo recuperar la integridad cutánea después de un procedimiento mal manejado
+✅ Cómo diagnosticar piel sensibilizada, reactiva o con barrera comprometida
+✅ Técnicas y principios activos para restaurar pieles reactivas con criterio clínico
+✅ Cómo diferenciar enrojecimiento, rosácea y reactividad postprocedimiento
+✅ El protocolo clínico base para abordar piel sensibilizada y reactividad post tratamiento
+
+📚 Contenidos principales
+
+Bloque 1 – Fundamentos Biológicos
+• Introducción a la reestructuración de pieles
+• Anatomía aplicada: epidermis, dermis y sus capas
+• Tipos de daño: quemaduras, infecciones y lesiones de barrera
+
+Bloque 2 – Diagnóstico Clínico y Diferencial
+• Evaluación del biotipo influyente
+• Signos, síntomas y tipos de sensibilidad
+• Diagnóstico diferencial: sensibilidad vs rosácea
+
+Bloque 3 – Protocolos y Recuperación Activa
+• Objetivos con principios activos reestructurantes
+• Protocolo básico de pieles sensibilizadas
+• Recomendaciones finales y seguimiento clínico
+
+📥 Qué incluye
+🎓 1 clase intensiva (3–4 horas) teórico-clínica con ejemplos y protocolos reales
+📘 PDF descargable: guía técnica completa – Reestructuración de Pieles
+💡 Protocolo clínico base para piel sensibilizada y reactividad postprocedimiento
+🔓 Acceso ilimitado a la grabación y materiales desde el campus virtual`
+  },
+  {
+    titulo: "Diagnóstico 0 – Pre Peeling – Info completa",
+    categoria: "masterclass",
+    texto: `🚀 Diagnóstico 0 – Pre Peeling
+
+💡 Lo que vas a dominar
+✅ Cómo realizar un diagnóstico clínico y lectura cutánea antes de aplicar un peeling
+✅ Fundamentos de bioquímica de los ácidos aplicada al diagnóstico pre-tratamiento
+✅ Cómo abordar peelings según afección, biotipo y fototipo
+✅ Peelings combinados, multicapas y técnicas avanzadas de quimioexfoliación
+✅ Regeneración cutánea, bioestímulo post-peel y manejo de complicaciones
+
+📚 Contenidos principales
+
+1. Introducción: El Diagnóstico como Pilar del Peeling Químico
+• Por qué la falla no está en el ácido sino en la lectura previa
+• Criterios para determinar si una piel está o no lista para un peeling
+
+2. Análisis Clínico de la Piel Pre Peeling
+• Biotipo, fototipo y estado cutáneo
+• Signos visibles y palpables de alteración de barrera
+• Escala de grosor cutáneo y su relación con permeabilidad
+
+3. Diagnóstico Diferencial de Afecciones Cutáneas
+• Hiperpigmentación vs inflamación residual
+• Acné activo vs acné residual
+• Piel sensibilizada vs reactiva
+• Envejecimiento cronológico vs fotoinducido
+
+4. Errores Diagnósticos y Complicaciones del Peeling
+• Sensibilización, hiperpigmentación postinflamatoria, peeling inefectivo y rebotes
+• Casos clínicos de error diagnóstico
+
+5. Ruta Pre Peeling Ideal
+• Cómo planificar la preparación cutánea
+• Periodos mínimos de pre-peeling según caso
+• Acondicionamiento correcto: activos, frecuencia y monitoreo
+
+📚 Programa completo del Diplomado
+• Clase 0 – Diagnóstico 0: lectura cutánea antes de un peeling (Dianela Draganov)
+• Clase 1 – Bioquímica de los Ácidos y Bases Domiciliares
+• Clase 2 – Peelings Cosméticos y Preventivos
+• Clase 3 – Peelings Dirigidos a Afecciones I y II
+• Clase 4 – Peelings Combinados y Multicapas
+• Clase 5 – Peelings Avanzados por Biotipo y Fototipo
+• Clase 6 – Quimioexfoliación
+• Clase 7 – Regeneración Cutánea, Bio Estímulo Post-Peel y Complicaciones
+• Clase 8 – Casos Clínicos y Estrategia Profesional (Cierre)
+• Bonus – Peelings Corporales y Zonas Especiales
+
+📥 Qué incluye
+🎓 9 clases en vivo + grabaciones disponibles en plataforma
+📘 PDFs descargables: guías teóricas, fichas clínicas y protocolos
+📋 Plantillas profesionales de diagnóstico y acondicionamiento cutáneo
+🌎 Clases con docentes invitados internacionales
+🎓 Acompañamiento en grupo WhatsApp y soporte en campus
+🔓 Acceso ilimitado a las grabaciones desde el campus virtual`
+  },
+
+  // ─── EXPRESS (orden exacto solicitado) ─────────────────────────────────────
+  {
+    titulo: "Altafrecuencia – Info completa",
+    categoria: "express",
+    texto: `🚀 Altafrecuencia – Curso Express
+
+💡 Lo que vas a dominar
+✅ Los fundamentos reales de la Altafrecuencia: mecanismo, alcances y gases (argón, neón y ozono)
+✅ Las técnicas de aplicación: con gasa, sin gasa y fulguración
+✅ Cómo combinarla con Dermapen, limpiezas y tratamientos regenerativos
+✅ Errores comunes, contraindicaciones y sobreuso que comprometen resultados
+✅ Cómo usarla como herramienta clínica completa más allá del "cierre de poros"
+
+📚 Resumen del temario
+Módulo 1 – Fundamentos técnicos: ¿Qué es la Altafrecuencia? Gases (argón, neón y ozono) y mecanismo de acción
+Módulo 2 – Técnicas de aplicación: con gasa, sin gasa y fulguración
+Módulo 3 – Combinaciones y protocolos: con Dermapen, limpiezas y regeneración
+
+📥 Qué incluye
+🎓 Clase técnica de 3 horas con enfoque clínico
+📘 Material de apoyo incluido
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "IPL – Luz Pulsada Intensa – Info completa",
+    categoria: "express",
+    texto: `🚀 IPL – Luz Pulsada Intensa: Bases
+
+💡 Lo que vas a dominar
+✅ Los principios físicos del IPL: luz policromática, espectro de acción y cromóforos
+✅ Cómo seleccionar filtros y parámetros según objetivo: acné, pigmentaciones, rosácea o depilación
+✅ La relación entre fluencia, ancho de pulso y seguridad clínica
+✅ Cómo evaluar el fototipo y preparar la piel antes del disparo
+✅ Cómo integrar IPL con LED, peeling o altafrecuencia para potenciar resultados
+
+📚 Resumen del temario
+1. Fundamento clínico: principios físicos, longitudes de onda (430–690 nm) y cromóforos
+2. Técnica paso a paso: diagnóstico fototípico, preparación y selección de parámetros
+   • Acné: filtro 430 nm
+   • Pigmentaciones: filtro 530 nm
+   • Rosácea / Vascular: filtro 560 nm
+   • Depilación y rejuvenecimiento: 580–640 nm
+3. Protocolización y cuidados post: frecuencia de sesiones, cuidados previos y manejo de reacciones
+
+📥 Qué incluye
+🎓 Clase técnica con fundamento clínico y demostraciones
+📘 Material de apoyo incluido
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Microneedling en Cuero Cabelludo – Info completa",
+    categoria: "express",
+    texto: `🚀 Microneedling en Cuero Cabelludo – Curso Express
+
+💡 Lo que vas a dominar
+✅ La fisiología y el ciclo de crecimiento capilar con criterio clínico
+✅ Cómo realizar un diagnóstico capilar estructurado antes de tratar
+✅ Los parámetros y técnicas correctas de microneedling capilar
+✅ Cómo elegir y combinar principios activos para cada caso (alopecia, seborrea, cabello débil)
+✅ Cómo adaptar la técnica y los cuidados post según el tipo de cuero cabelludo
+
+📚 Resumen del temario
+Módulo 1 – Fundamentos clínicos y diagnóstico capilar (anatomía, ciclo capilar y mapeo)
+Módulo 2 – Técnica y aplicación profesional (parámetros, preparación y protocolo)
+Módulo 3 – Activos, seguridad y resultados (combinaciones, contraindicaciones y post)
+
+📥 Qué incluye
+🎓 Clase técnica intensiva de 3 horas
+🎬 Demostración práctica guiada por la Prof. Lyda Cabra
+📘 +5 materiales descargables
+🔓 Acceso ilimitado al campus virtual`
+  },
+  {
+    titulo: "Ultrasonido 3 MHz – Info completa",
+    categoria: "express",
+    texto: `🚀 Ultrasonido 3 MHz – Curso Express
+
+💡 Lo que vas a dominar
+✅ El principio físico y biológico del ultrasonido estético aplicado a la clínica
+✅ La diferencia entre corriente alterna, pulsátil y continua y cuándo usar cada una
+✅ Cómo aplicar protocolos en acné, rosácea, pieles quemadas y envejecidas
+✅ Cómo distinguir entre equipos portables y profesionales
+✅ Cómo integrar el ultrasonido como técnica regenerativa y complementaria
+
+📚 Resumen del temario
+Bloque 1 – Fundamentos técnicos: principios físicos, diferencias entre equipos y movimientos correctos
+Bloque 2 – Tipos y parámetros de trabajo: corriente alterna, pulsátil y continua
+Bloque 3 – Protocolos clínicos por afección y combinaciones seguras
+
+📥 Qué incluye
+🎓 Clase técnica de 3 horas con enfoque clínico
+📘 Material de apoyo incluido
+🔓 Acceso ilimitado al campus virtual`
+  }
+];
+
+let tabActual = "todos";
+let idxMap = [];
+
+function setTab(tab, el) {
+  tabActual = tab;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  filtrar();
+}
+
+function filtrar() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  idxMap = [];
+
+  const filtradas = plantillas.filter(p => {
+    const matchTab = tabActual === "todos" || p.categoria === tabActual;
+    const matchQ = p.titulo.toLowerCase().includes(q) || p.texto.toLowerCase().includes(q);
+    return matchTab && matchQ;
+  });
+
+  document.getElementById("count").textContent = filtradas.length + " plantilla" + (filtradas.length !== 1 ? "s" : "");
+
+  if (!filtradas.length) {
+    lista.innerHTML = '<div class="empty">No hay plantillas en esta categoría.</div>';
+    return;
+  }
+
+  filtradas.forEach((p, i) => {
+    idxMap.push(p);
+    const card = document.createElement("div");
+    card.className = "plantilla-card";
+    card.innerHTML =
+      '<div class="card-header" onclick="toggle(' + i + ')">' +
+        '<span class="card-title">' + p.titulo + '</span>' +
+        '<div style="display:flex;align-items:center;gap:6px;">' +
+          '<span class="card-tag">' + p.categoria + '</span>' +
+          '<span class="card-arrow" id="arr-' + i + '">▼</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-body" id="body-' + i + '">' +
+        '<div class="plantilla-text" id="txt-' + i + '">' + p.texto + '</div>' +
+        '<button class="copy-btn" id="btn-' + i + '" onclick="copiar(' + i + ',event)">Copiar</button>' +
+      '</div>';
+    lista.appendChild(card);
+  });
+}
+
+function toggle(i) {
+  const body = document.getElementById("body-" + i);
+  const arr = document.getElementById("arr-" + i);
+  const open = body.classList.toggle("open");
+  arr.classList.toggle("open", open);
+}
+
+function copiar(i, e) {
+  e.stopPropagation();
+  const texto = idxMap[i].texto;
+  const btn = document.getElementById("btn-" + i);
+
+  // iOS Safari compatible clipboard
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(function() {
+      flashBtn(btn);
+    }).catch(function() {
+      fallbackCopy(texto, btn);
+    });
+  } else {
+    fallbackCopy(texto, btn);
+  }
+}
+
+function fallbackCopy(texto, btn) {
+  const ta = document.createElement("textarea");
+  ta.value = texto;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  ta.style.top = "-9999px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand("copy");
+    flashBtn(btn);
+  } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function flashBtn(btn) {
+  btn.textContent = "Copiado ✓";
+  btn.classList.add("copied");
+  setTimeout(function() {
+    btn.textContent = "Copiar";
+    btn.classList.remove("copied");
+  }, 2000);
+}
+
+filtrar();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').then(function(reg) {
+      console.log('SW registrado:', reg.scope);
+    }).catch(function(err) {
+      console.log('SW error:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
